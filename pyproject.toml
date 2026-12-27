@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apr-lhsqi"
+version = "1.0.0"
+description = "APR-LHSQI: full-reference image quality assessment"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "opencv-python>=4.7"]
+
+[project.optional-dependencies]
+v3 = ["torch>=2.0", "torchvision>=0.15"]
+train = ["catboost>=1.2", "scikit-learn>=1.2"]
+
+[tool.setuptools]
+packages = ["apr_lhsqi"]
+
+[tool.setuptools.package-data]
+apr_lhsqi = ["models/*.npz"]

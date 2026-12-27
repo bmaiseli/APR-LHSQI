@@ -1,0 +1,17 @@
+# needed for all versions
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+opencv-python>=4.7
+# v3 (VGG-16 features)
+torch>=2.0
+torchvision>=0.15
+# training
+catboost>=1.2
+scikit-learn>=1.2
+# figures, database readers and tests
+matplotlib>=3.7
+openpyxl>=3.1
+pytest>=7
+# only for scoring the compared metrics and for the reliability tests
+pyiqa>=0.1.10
