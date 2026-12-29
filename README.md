@@ -43,13 +43,17 @@ These commands use the saved scores and features, so no images are needed:
 
 | Result | Command | Time |
 |---|---|---|
-| Tables 2 and 3 | `python scripts/make_tables.py` | 2-3 min |
-| Tables 4 and 5 | `python scripts/make_reliability_table.py` | seconds |
+| Table 2 (performance) and Table 4 (model versions) | `python scripts/make_tables.py` | 2-3 min |
+| Table 3 (ranking) | `python scripts/make_ranking_table.py` | under 1 min |
+| Table 5 (altered components) and Figure 3 (importance) | `python scripts/make_components_table.py` | about 1 min |
+| Table 6 (monotonicity) | `python scripts/make_monotonicity_table.py` | seconds |
+| Table 7 (reliability) and Table 8 (running time) | `python scripts/make_reliability_table.py` | seconds |
 | Figures 1 and 2 | `python scripts/make_figures.py` | under 1 min |
 | Training of all models, five seeds | `python scripts/train.py v1 v2 v3 ablation` | about 1 h on 2 CPU cores |
 | Training check, first seed only | `python scripts/train.py v1 v2 v3 ablation --seeds 1` | about 15 min on 2 CPU cores |
+| Training of the altered models of Table 5 | `python scripts/train_components.py` | about 2.5 h on 2 CPU cores |
 
-Results are written to `results`, and trained models to `output`. To build the tables from your own training run, use `python scripts/make_tables.py --scores output`.
+Table 1 of the paper describes the databases and needs no script. Results are written to `results`, and trained models to `output`. To build the tables from your own training run, use `python scripts/make_tables.py --scores output` and `python scripts/make_components_table.py --data output/ablation`.
 
 These commands start from the images:
 
@@ -75,7 +79,7 @@ SROCC on all image pairs; mean of five training seeds for APR-LHSQI. All methods
 - **Seeds.** The tables report the mean of five training seeds. The model files hold the first seed, so their results differ slightly from the tables: v3 gives 0.706 on PIPAL, against a mean of 0.709. The files in `data/scores` contain all five seeds.
 - **Retraining.** With the saved features, retraining the first seed (CatBoost 1.2.10) gave the same scores for every image. Other CatBoost versions or processors may give small differences.
 - **PLCC** is computed after a five-parameter logistic fit. The fit has several local optima, so `apr_lhsqi/stats.py` starts it from many points and keeps the best. Simpler fitting code can return lower values.
-- **Running times** (Table 5) were measured on an Intel Xeon CPU (2.0 GHz, two cores) and an NVIDIA Tesla T4 GPU, and depend on the hardware.
+- **Running times** (Table 8) were measured on an Intel Xeon CPU (2.0 GHz, two cores) and an NVIDIA Tesla T4 GPU, and depend on the hardware.
 
 ## Files
 
@@ -86,6 +90,7 @@ SROCC on all image pairs; mean of five training seeds for APR-LHSQI. All methods
 | `data/features` | Features of all 38,570 images: `handcrafted_*` (raw values of v1 and v2) and `deep_*` (VGG-16) |
 | `data/scores` | Scores of every image: APR-LHSQI (five seeds) and the compared metrics |
 | `data/subjective_scores` | Subjective scores (MOS or DMOS) as published with the databases |
+| `data/ablation` | Scores of the altered models (Table 5) and feature importance of v3 (Figure 3) |
 | `data/reliability` | Scores and running times of the reliability tests |
 | `results` | Tables and figures made by the scripts; `model_selection.csv` holds the cross-validation results |
 | `examples` | Small synthetic images for a first test |
@@ -109,10 +114,14 @@ The subjective scores belong to the owners of the databases. If the folder `data
 python scripts/prepare_subjective_scores.py CSIQ /data/CSIQ
 ```
 
-## Third-party code
+## Licence
 
-The FSIMc feature is adapted from PyIQA, whose licence allows non-commercial use only. See `THIRD_PARTY_NOTICES.md`.
+The source code and trained models are released under the PolyForm Noncommercial License 1.0.0 (see `LICENSE.md`): use is permitted for non-commercial purposes only. Third-party components and the subjective scores remain under the terms of their owners; the FSIMc feature is adapted from PyIQA. See `THIRD_PARTY_NOTICES.md`.
 
 ## Citation
 
-The citation will be added when the paper is published.
+If you use this software, please cite the archived version:
+
+Maiseli, B. (2026). APR-LHSQI: Source code, trained models, and data for monotonically constrained image quality assessment (Version 1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25761911
+
+The citation of the paper will be added when it is published.
