@@ -15,8 +15,8 @@ from scipy.stats import spearmanr
 
 from common import CLASSICAL, LEARNED, PROPOSED, RESULTS, TESTS, scores, subjective
 
-plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'], 'font.size': 8, 'axes.titlesize': 8,
-                     'axes.labelsize': 8, 'xtick.labelsize': 7, 'ytick.labelsize': 7, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.linewidth': .6})
+plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'], 'font.size': 9.5, 'axes.titlesize': 9.5,
+                     'axes.labelsize': 9.5, 'xtick.labelsize': 9, 'ytick.labelsize': 9, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.linewidth': .6})
 AXIS = {'LIVE': 'DMOS ↓', 'CSIQ': 'DMOS ↓', 'TID2013': 'MOS ↑', 'PieAPP': 'Error score ↓', 'PIPAL': 'MOS ↑'}
 Y = {d: subjective(d).mos.values for d in TESTS}; S = {d: scores(d) for d in TESTS}
 
@@ -41,23 +41,20 @@ def panel(ax, db, m, size, alpha, ticks):
     return np.mean(np.abs(r)), np.sign(r[0])
 
 
-fig, axes = plt.subplots(3, 6, figsize=(6.3, 4.7), sharey=True, layout='constrained')
+fig, axes = plt.subplots(3, 6, figsize=(6.4, 5.3), sharey=True, layout='constrained')
 for ax, m in zip(axes.flat, CLASSICAL + LEARNED + ['TOPIQ'] + PROPOSED):
-    r, sign = panel(ax, 'TID2013', m, 1.8, .3, 2); ax.set_title(f"{m}{' (dB)' if m == 'PSNR' else ''}{' ↓' if sign < 0 else ''}\n{r:.3f}")
-fig.supylabel('Mean opinion score (MOS)', fontsize=9); fig.supxlabel('Objective score', fontsize=9)
+    r, sign = panel(ax, 'TID2013', m, 1.8, .3, 2); ax.set_title(f"{m}{' (dB)' if m == 'PSNR' else ''}{' ↓' if sign < 0 else ''}\n{r:.3f}", fontsize=8.8)
+fig.supylabel('Mean opinion score (MOS)', fontsize=10.5); fig.supxlabel('Objective score', fontsize=10.5)
 fig.savefig(f'{RESULTS}/figure1_tid2013.png', dpi=400); plt.close(fig); print('saved figure 1', flush=True)
 
 rows = LEARNED + ['TOPIQ'] + PROPOSED
-fig, axes = plt.subplots(len(rows), 5, figsize=(6.3, .98 * len(rows) + .4), layout='constrained')
+fig, axes = plt.subplots(len(rows), 5, figsize=(6.4, 1.03 * len(rows) + .4), layout='constrained')
 for i, m in enumerate(rows):
     for j, db in enumerate(TESTS):
         ax, head = axes[i, j], f'{db}\n{AXIS[db]}\n' if i == 0 else ''
-        if m in S[db]:
-            r, _ = panel(ax, db, m, 1 if db == 'PIPAL' else 1.8, .05 if db == 'PIPAL' else .3, 3)
-            ax.yaxis.set_major_locator(MaxNLocator(3)); ax.set_title(f'{head}{r:.3f}', pad=2)
-        else:
-            ax.axis('off'); ax.set_title(head, pad=2); ax.text(.5, .5, 'not\nevaluated', ha='center', va='center', fontsize=7, color='#6B6B6B', transform=ax.transAxes)
+        r, _ = panel(ax, db, m, 1 if db == 'PIPAL' else 1.8, .05 if db == 'PIPAL' else .3, 2)
+        ax.yaxis.set_major_locator(MaxNLocator(3)); ax.set_title(f'{head}{r:.3f}', pad=2)
         if j == 0:
             ax.set_ylabel(m.replace('APR-LHSQI ', 'APR-LHSQI\n'))
-fig.supxlabel('Objective score', fontsize=9)
-fig.savefig(f'{RESULTS}/figure2_databases.png', dpi=320); plt.close(fig); print('saved figure 2 in', RESULTS)
+fig.supxlabel('Objective score', fontsize=10.5)
+fig.savefig(f'{RESULTS}/figure2_databases.png', dpi=350); plt.close(fig); print('saved figure 2 in', RESULTS)

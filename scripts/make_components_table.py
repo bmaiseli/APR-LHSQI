@@ -53,11 +53,11 @@ def table5(folder):
 
 
 def figure3(folder):
-    plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'], 'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 7,
-                         'ytick.labelsize': 7.5, 'hatch.linewidth': 1, 'axes.spines.top': False, 'axes.spines.right': False})
+    plt.rcParams.update({'font.family': 'sans-serif', 'font.sans-serif': ['Arial', 'DejaVu Sans'], 'font.size': 9.5, 'axes.labelsize': 10, 'xtick.labelsize': 9,
+                         'ytick.labelsize': 9, 'hatch.linewidth': 1, 'axes.spines.top': False, 'axes.spines.right': False})
     I = pd.read_csv(os.path.join(folder, 'feature_importance_v3.csv')).set_index('feature'); deep = 'Deep (VGG-16)'; group = {f: g for g, m in GROUPS.items() for f in m}
     g = I.groupby(group).sum(); g = g.loc[g.mean(axis=1).sort_values().index]; f = I.loc[I.mean(axis=1).sort_values().index[-15:]]
-    fig, axes = plt.subplots(1, 2, figsize=(6.18, 3.6), layout='constrained')
+    fig, axes = plt.subplots(1, 2, figsize=(6.05, 4.5), layout='constrained')
     for ax, T, labels, is_deep, letter in ((axes[0], g, [f'{k} ({len(GROUPS[k])})' for k in g.index], g.index == deep, 'a'),
                                            (axes[1], f, [LABEL.get(k, k) for k in f.index], np.array([group[k] == deep for k in f.index]), 'b')):
         m = T.mean(axis=1).values; y = np.arange(len(m))
@@ -65,7 +65,7 @@ def figure3(folder):
             ax.barh(y[is_deep == d], m[is_deep == d], height=.68, color=color, hatch=hatch, edgecolor='white', lw=0)
         ax.errorbar(m, y, xerr=[m - T.min(axis=1), T.max(axis=1) - m], fmt='none', ecolor='black', lw=.9, capsize=2)
         ax.set_yticks(y, labels); ax.set_xlabel('Share of importance (%)'); ax.grid(axis='x', color='#DDDDDD', lw=.5); ax.set_axisbelow(True)
-        ax.tick_params(axis='y', length=0); ax.set_title(letter, loc='left', fontweight='bold', x=-.9, fontsize=10)
+        ax.tick_params(axis='y', length=0); ax.set_title(letter, loc='left', fontweight='bold', x=-.9, fontsize=11)
     fig.legend(handles=[Patch(facecolor='#7A7A7A', label='Handcrafted'), Patch(facecolor='#0072B2', hatch='////', edgecolor='white', label=deep)],
                loc='outside lower center', ncols=2, frameon=False)
     fig.savefig(f'{RESULTS}/figure3_importance.png', dpi=400, bbox_inches='tight'); plt.close(fig)

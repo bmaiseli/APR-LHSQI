@@ -44,10 +44,11 @@ These commands use the saved scores and features, so no images are needed:
 | Result | Command | Time |
 |---|---|---|
 | Table 2 (performance) and Table 4 (model versions) | `python scripts/make_tables.py` | 2-3 min |
-| Table 3 (ranking) | `python scripts/make_ranking_table.py` | under 1 min |
+| Table 3 (ranking) | `python scripts/make_ranking_table.py` | 1-2 min |
 | Table 5 (altered components) and Figure 3 (importance) | `python scripts/make_components_table.py` | about 1 min |
 | Table 6 (monotonicity) | `python scripts/make_monotonicity_table.py` | seconds |
 | Table 7 (reliability) and Table 8 (running time) | `python scripts/make_reliability_table.py` | seconds |
+| Table 9 (misalignment) | `python scripts/make_misalignment_table.py` | seconds |
 | Figures 1 and 2 | `python scripts/make_figures.py` | under 1 min |
 | Training of all models, five seeds | `python scripts/train.py v1 v2 v3 ablation` | about 1 h on 2 CPU cores |
 | Training check, first seed only | `python scripts/train.py v1 v2 v3 ablation --seeds 1` | about 15 min on 2 CPU cores |
@@ -118,10 +119,15 @@ python scripts/prepare_subjective_scores.py CSIQ /data/CSIQ
 
 The source code and trained models are released under the PolyForm Noncommercial License 1.0.0 (see `LICENSE.md`): use is permitted for non-commercial purposes only. Third-party components and the subjective scores remain under the terms of their owners; the FSIMc feature is adapted from PyIQA. See `THIRD_PARTY_NOTICES.md`.
 
+## Changes
+
+- **1.1**: scores of 11 more compared metrics on PIPAL; Table 3 ranks the methods on all five databases; the scores of AHIQ on all databases were recomputed with the backbone weights and input normalization of its authors' code; new test of the sensitivity to small shifts and rotations (Table 9); Tables 2, 3 and 6 and the figures updated. The APR-LHSQI models and scores are unchanged.
+- **1.0**: first release.
+
 ## Citation
 
 If you use this software, please cite the archived version:
 
-Maiseli, B. (2026). APR-LHSQI: Source code, trained models, and data for monotonically constrained image quality assessment (Version 1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25761911
+Maiseli, B. (2026). APR-LHSQI: Source code, trained models, and data for monotonically constrained image quality assessment (Version 1.1) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25761910
 
 The citation of the paper will be added when it is published.

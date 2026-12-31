@@ -2,7 +2,7 @@
 
     python scripts/make_ranking_table.py [--scores FOLDER]
 
-The methods are ranked on the four databases on which all of them were evaluated, and the four ranks are averaged. The
+The methods are ranked on each of the five test databases, and the five ranks are averaged. The
 95% intervals of the mean rank (resampling of the reference images, 1,000 resamples) take a few minutes; skip them with
 --no-intervals.
 """
@@ -12,9 +12,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-from common import CLASSICAL, LEARNED, PROPOSED, RESULTS, reference_groups, scores, subjective
+from common import CLASSICAL, LEARNED, PROPOSED, RESULTS, TESTS, reference_groups, scores, subjective
 
-DB = ['LIVE', 'CSIQ', 'TID2013', 'PieAPP']
 METHODS = CLASSICAL + LEARNED + ['TOPIQ'] + PROPOSED
 
 
@@ -28,7 +27,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--no-intervals', action='store_true'); ap.add_argument('--scores', help='folder with your own scores (from train.py)')
     a = ap.parse_args(); rng = np.random.default_rng(0); point, boot = {}, []
-    for db in DB:
+    for db in TESTS:
         t, S = subjective(db), scores(db, a.scores); y = t.mos.values
         point[db] = [mean_srocc(S[m], y) for m in METHODS]
         if not a.no_intervals:
